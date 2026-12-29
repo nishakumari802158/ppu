@@ -1,0 +1,53 @@
+<section class="section">
+  <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> Events</nav>
+  <div class="section-head"><h1>Events</h1></div>
+
+  <h2 class="sub-head">Upcoming Events</h2>
+  <div class="event-grid">
+    <% if (upcoming.length) { %>
+      <% upcoming.forEach(function(e){ %>
+        <article class="event-card glass">
+          <% if (e.image) { %>
+            <img src="<%= e.image %>" alt="<%= e.title %>" class="event-img" loading="lazy" />
+          <% } else { %>
+            <div class="event-img placeholder" aria-hidden="true"><%= new Date(e.date).getDate() %></div>
+          <% } %>
+          <div class="event-body">
+            <span class="event-badge upcoming">Upcoming</span>
+            <h3><%= e.title %></h3>
+            <p class="text-pretty"><%= e.description %></p>
+            <div class="event-meta">
+              <span>📅 <%= formatDate(e.date) %></span>
+              <span>📍 <%= e.location || 'Campus' %></span>
+            </div>
+          </div>
+        </article>
+      <% }) %>
+    <% } else { %>
+      <p class="muted">No upcoming events.</p>
+    <% } %>
+  </div>
+
+  <h2 class="sub-head">Past Events</h2>
+  <div class="event-grid">
+    <% if (past.length) { %>
+      <% past.forEach(function(e){ %>
+        <article class="event-card glass muted-card">
+          <% if (e.image) { %>
+            <img src="<%= e.image %>" alt="<%= e.title %>" class="event-img" loading="lazy" />
+          <% } else { %>
+            <div class="event-img placeholder" aria-hidden="true"><%= new Date(e.date).getDate() %></div>
+          <% } %>
+          <div class="event-body">
+            <span class="event-badge past">Past</span>
+            <h3><%= e.title %></h3>
+            <p class="text-pretty"><%= e.description %></p>
+            <div class="event-meta"><span>📅 <%= formatDate(e.date) %></span></div>
+          </div>
+        </article>
+      <% }) %>
+    <% } else { %>
+      <p class="muted">No past events.</p>
+    <% } %>
+  </div>
+</section>

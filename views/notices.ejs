@@ -1,0 +1,52 @@
+<section class="section">
+  <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> Notices</nav>
+  <div class="section-head"><h1>Notices</h1></div>
+
+  <!-- Search + filter -->
+  <form class="filter-bar glass" method="GET" action="/notices">
+    <input type="search" name="q" value="<%= q %>" placeholder="Search notices..." aria-label="Search notices" />
+    <select name="category" aria-label="Filter by category">
+      <option value="">All Categories</option>
+      <% categories.forEach(function(c){ %>
+        <option value="<%= c %>" <%= category === c ? 'selected' : '' %>><%= c %></option>
+      <% }) %>
+    </select>
+    <button type="submit" class="btn btn-primary">Filter</button>
+  </form>
+
+  <div class="notice-grid">
+    <% if (notices.length) { %>
+      <% notices.forEach(function(n){ %>
+        <article class="notice-card glass <%= n.pinned ? 'pinned' : '' %>">
+          <% if (n.pinned) { %><span class="pin-flag">Pinned</span><% } %>
+          <span class="badge badge-<%= n.category.toLowerCase() %>"><%= n.category %></span>
+          <h3><%= n.title %></h3>
+          <p class="notice-desc text-pretty"><%= n.description %></p>
+          <% if (n.image) { %>
+            <img src="<%= n.image %>" alt="<%= n.title %>" class="notice-img" loading="lazy" />
+          <% } %>
+          <div class="notice-card-foot">
+            <small><%= formatDate(n.createdAt) %></small>
+            <% if (n.pdf) { %>
+              <a href="/notices/<%= n._id %>/download" class="btn btn-sm btn-primary">Download PDF</a>
+            <% } %>
+          </div>
+        </article>
+      <% }) %>
+    <% } else { %>
+      <div class="empty-state glass">
+        <p>No notices found.</p>
+      </div>
+    <% } %>
+  </div>
+
+  <!-- Pagination -->
+  <% if (totalPages > 1) { %>
+    <nav class="pagination" aria-label="Pagination">
+      <% for (let p = 1; p <= totalPages; p++) { %>
+        <a href="/notices?page=<%= p %>&q=<%= q %>&category=<%= category %>"
+           class="page-link <%= p === page ? 'active' : '' %>"><%= p %></a>
+      <% } %>
+    </nav>
+  <% } %>
+</section>

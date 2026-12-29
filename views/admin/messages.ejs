@@ -1,0 +1,25 @@
+<div class="admin-card">
+  <div class="admin-card-head"><h2>Contact Messages</h2></div>
+  <% if (messages && messages.length) { %>
+    <div class="message-list">
+      <% messages.forEach(function(m){ %>
+        <article class="message-item">
+          <div class="message-item-head">
+            <div>
+              <strong><%= m.name %></strong>
+              <a href="mailto:<%= m.email %>" class="muted"><%= m.email %></a>
+            </div>
+            <small class="muted"><%= formatDate(m.createdAt) %></small>
+          </div>
+          <% if (m.subject) { %><p class="message-subject"><%= m.subject %></p><% } %>
+          <p class="message-body"><%= m.message %></p>
+          <form action="/admin/messages/<%= m._id %>/delete" method="POST" onsubmit="return confirm('Delete message?')">
+            <button type="submit" class="btn btn-sm btn-ghost">Delete</button>
+          </form>
+        </article>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <p class="muted center">No messages yet.</p>
+  <% } %>
+</div>

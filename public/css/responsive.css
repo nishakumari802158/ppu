@@ -1,0 +1,57 @@
+/* =========================================================
+   JD Women's College Portal - Responsive
+   ========================================================= */
+
+@media (max-width: 960px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-art { order: -1; max-height: 300px; }
+  .quick-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .admin-grid-2 { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 860px) {
+  /* Mobile nav */
+  .nav-toggle { display: flex; order: 3; }
+  .nav-links {
+    position: fixed; top: var(--nav-h); left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 4px;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 14px 18px 22px; box-shadow: var(--shadow);
+    transform: translateY(-120%); transition: transform 0.3s ease; max-height: calc(100vh - var(--nav-h)); overflow-y: auto;
+  }
+  .nav-links.open { transform: translateY(0); }
+  .nav-links > a { padding: 12px 14px; }
+  .nav-actions { margin-left: 0; margin-top: 8px; justify-content: space-between; }
+  .profile-dropdown { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: none; padding: 0; width: 100%; }
+  .profile-dropdown:not(.open) { display: none; }
+
+  /* Admin sidebar off-canvas */
+  .admin-sidebar { transform: translateX(-100%); transition: transform 0.3s ease; }
+  .admin-sidebar.open { transform: translateX(0); }
+  .admin-main { margin-left: 0; }
+  .admin-menu-btn { display: flex; }
+}
+
+@media (max-width: 680px) {
+  .dash-grid { grid-template-columns: 1fr; }
+  .form-grid, .grid-2 { grid-template-columns: 1fr; }
+  .register-modal { max-width: 100%; }
+  .hero h1 { font-size: 2.1rem; }
+  .hero-stats { gap: 20px; }
+  .section { padding: 28px 16px 48px; }
+  .page-head { flex-direction: column; align-items: flex-start; }
+  .profile-card { flex-direction: column; text-align: center; }
+  .profile-meta { justify-items: center; }
+  .auth-modal { padding: 24px 20px; }
+  .modal-overlay { padding: 16px; }
+}
+
+@media (max-width: 520px) {
+  .quick-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .brand-text small { display: none; }
+  .card-grid { grid-template-columns: 1fr; }
+  .toast-container { left: 12px; right: 12px; }
+  .toast { min-width: 0; max-width: 100%; }
+}

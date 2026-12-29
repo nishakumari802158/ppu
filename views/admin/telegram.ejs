@@ -1,0 +1,41 @@
+<div class="admin-card">
+  <div class="admin-card-head"><h2>Telegram Join Requests</h2></div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr><th>Name</th><th>Roll No</th><th>Mobile</th><th>Status</th><th>Requested</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        <% if (requests && requests.length) { %>
+          <% requests.forEach(function(r){ %>
+            <tr>
+              <td><%= r.name %></td>
+              <td><%= r.rollNumber %></td>
+              <td><%= r.mobile %></td>
+              <td>
+                <% var cls = r.status === 'Approved' ? 'pill-success' : (r.status === 'Rejected' ? 'pill-danger' : 'pill-warn'); %>
+                <span class="pill <%= cls %>"><%= r.status %></span>
+              </td>
+              <td><%= formatDate(r.createdAt) %></td>
+              <td class="actions">
+                <form action="/admin/telegram/<%= r._id %>/status" method="POST" class="inline">
+                  <input type="hidden" name="status" value="Approved" />
+                  <button type="submit" class="link-btn">Approve</button>
+                </form>
+                <form action="/admin/telegram/<%= r._id %>/status" method="POST" class="inline">
+                  <input type="hidden" name="status" value="Rejected" />
+                  <button type="submit" class="link-btn danger">Reject</button>
+                </form>
+                <form action="/admin/telegram/<%= r._id %>/delete" method="POST" class="inline" onsubmit="return confirm('Delete request?')">
+                  <button type="submit" class="link-btn">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        <% } else { %>
+          <tr><td colspan="6" class="muted center">No requests yet.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>

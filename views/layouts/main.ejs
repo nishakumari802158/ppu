@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <%- include('../partials/head') %>
+</head>
+<body>
+  <!-- Loading screen -->
+  <div id="loader" class="loader">
+    <div class="loader-spinner" aria-hidden="true"></div>
+  </div>
+
+  <!-- Toast container for flash + client toasts -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <%- include('../partials/navbar') %>
+
+  <main class="page">
+    <%- body %>
+  </main>
+
+  <%- include('../partials/footer') %>
+
+  <!-- Auth modals (login + register) rendered on every page so they can pop up when needed -->
+  <%- include('../partials/authModals') %>
+
+  <!-- Flash message passed to client toast -->
+  <% if (typeof flash !== 'undefined' && flash) { %>
+    <script>window.__FLASH__ = <%- JSON.stringify(flash) %>;</script>
+  <% } %>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/navbar.js"></script>
+  <script src="/js/validation.js"></script>
+  <script src="/js/login.js"></script>
+  <script src="/js/register.js"></script>
+</body>
+</html>

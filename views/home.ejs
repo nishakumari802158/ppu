@@ -1,0 +1,146 @@
+<!-- Home page. When not logged in, body is locked/blurred and the login popup appears. -->
+<% if (showLogin) { %>
+  <script>window.__FORCE_LOGIN__ = true;</script>
+<% } %>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-eyebrow">Welcome to</span>
+    <h1 class="hero-title text-balance"><%= college.name %>, <%= college.location %></h1>
+    <p class="hero-sub text-pretty">
+      A center of excellence dedicated to empowering women through quality
+      education, innovation, and holistic development.
+    </p>
+    <div class="hero-actions">
+      <a href="/notices" class="btn btn-primary">View Notices</a>
+      <a href="/dashboard" class="btn btn-ghost">Student Dashboard</a>
+    </div>
+    <div class="hero-stats">
+      <div><strong>50+</strong><span>Courses</span></div>
+      <div><strong>5000+</strong><span>Students</span></div>
+      <div><strong>120+</strong><span>Faculty</span></div>
+    </div>
+  </div>
+  <div class="hero-banner" aria-hidden="true">
+    <div class="banner-card float-a"></div>
+    <div class="banner-card float-b"></div>
+    <div class="banner-card float-c"></div>
+  </div>
+</section>
+
+<!-- IMPORTANT / PINNED NOTICES -->
+<% if (pinnedNotices && pinnedNotices.length) { %>
+  <section class="section">
+    <div class="section-head">
+      <h2>Important Notices</h2>
+      <a href="/notices" class="link-btn">View all</a>
+    </div>
+    <div class="marquee">
+      <div class="marquee-track">
+        <% pinnedNotices.forEach(function(n){ %>
+          <span class="marquee-item">📌 <%= n.title %></span>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+<% } %>
+
+<div class="section two-col">
+  <!-- LATEST NOTICES -->
+  <section>
+    <div class="section-head">
+      <h2>Latest Notices</h2>
+      <a href="/notices" class="link-btn">View all</a>
+    </div>
+    <div class="notice-list">
+      <% if (latestNotices && latestNotices.length) { %>
+        <% latestNotices.forEach(function(n){ %>
+          <article class="notice-row glass">
+            <div class="notice-row-body">
+              <span class="badge badge-<%= n.category.toLowerCase() %>"><%= n.category %></span>
+              <h3><%= n.title %></h3>
+              <small><%= timeAgo(n.createdAt) %></small>
+            </div>
+            <a href="/notices" class="btn btn-sm btn-ghost">Read</a>
+          </article>
+        <% }) %>
+      <% } else { %>
+        <p class="muted">No notices published yet.</p>
+      <% } %>
+    </div>
+  </section>
+
+  <!-- UPCOMING EVENTS -->
+  <section>
+    <div class="section-head">
+      <h2>Upcoming Events</h2>
+      <a href="/events" class="link-btn">View all</a>
+    </div>
+    <div class="event-mini-list">
+      <% if (upcomingEvents && upcomingEvents.length) { %>
+        <% upcomingEvents.forEach(function(e){ %>
+          <article class="event-mini glass">
+            <div class="event-date">
+              <strong><%= new Date(e.date).getDate() %></strong>
+              <span><%= new Date(e.date).toLocaleString('en-IN', { month: 'short' }) %></span>
+            </div>
+            <div>
+              <h3><%= e.title %></h3>
+              <small><%= e.location || 'Campus' %></small>
+            </div>
+          </article>
+        <% }) %>
+      <% } else { %>
+        <p class="muted">No upcoming events.</p>
+      <% } %>
+    </div>
+  </section>
+</div>
+
+<!-- PRINCIPAL MESSAGE -->
+<section class="section">
+  <div class="principal-card glass">
+    <div class="principal-avatar" aria-hidden="true">P</div>
+    <div>
+      <h2>Principal&apos;s Message</h2>
+      <p class="text-pretty">
+        &ldquo;At <%= college.name %>, we believe every young woman carries the
+        potential to transform society. Our mission is to nurture confident,
+        capable, and compassionate leaders through rigorous academics and a
+        supportive community. Welcome to our family.&rdquo;
+      </p>
+      <strong>— Dr. A. Sharma, Principal</strong>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK LINKS -->
+<section class="section">
+  <div class="section-head"><h2>Quick Links</h2></div>
+  <div class="quick-grid">
+    <a href="/syllabus" class="quick-card glass"><span class="quick-icon">📘</span><h3>Syllabus</h3><p>Semester-wise course syllabus</p></a>
+    <a href="/gallery" class="quick-card glass"><span class="quick-icon">🖼️</span><h3>Gallery</h3><p>Campus life in pictures</p></a>
+    <a href="/events" class="quick-card glass"><span class="quick-icon">📅</span><h3>Academic Calendar</h3><p>Events and important dates</p></a>
+    <a href="/telegram" class="quick-card glass"><span class="quick-icon">💬</span><h3>Telegram</h3><p>Join the student group</p></a>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="section-head"><h2>What Our Students Say</h2></div>
+  <div class="testimonial-grid">
+    <blockquote class="testimonial glass">
+      <p>&ldquo;The faculty genuinely care about our growth. I found my confidence here.&rdquo;</p>
+      <footer>— Priya, B.Sc. Final Year</footer>
+    </blockquote>
+    <blockquote class="testimonial glass">
+      <p>&ldquo;Excellent labs, supportive mentors, and a vibrant campus community.&rdquo;</p>
+      <footer>— Anjali, B.A. Economics</footer>
+    </blockquote>
+    <blockquote class="testimonial glass">
+      <p>&ldquo;The portal makes it so easy to stay updated with notices and results.&rdquo;</p>
+      <footer>— Neha, B.Com. 2nd Year</footer>
+    </blockquote>
+  </div>
+</section>

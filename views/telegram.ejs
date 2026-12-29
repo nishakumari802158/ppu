@@ -1,0 +1,74 @@
+<section class="section">
+  <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> Telegram</nav>
+  <div class="section-head"><h1>Telegram Group</h1></div>
+
+  <div class="two-col">
+    <div>
+      <div class="glass pad">
+        <h2>Request to Join</h2>
+        <p class="muted">Submit your details. Admin will review and approve your request.</p>
+
+        <form id="telegramForm" novalidate>
+          <div class="field">
+            <label for="tgName">Name</label>
+            <input type="text" id="tgName" name="name" value="<%= currentStudent.fullName %>" required />
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="tgRoll">Roll Number</label>
+              <input type="text" id="tgRoll" name="rollNumber" value="<%= currentStudent.rollNumber %>" required />
+            </div>
+            <div class="field">
+              <label for="tgSem">Semester</label>
+              <input type="text" id="tgSem" name="semester" value="<%= currentStudent.semester %>" required />
+            </div>
+            <div class="field">
+              <label for="tgCourse">Course</label>
+              <input type="text" id="tgCourse" name="course" value="<%= currentStudent.course %>" required />
+            </div>
+            <div class="field">
+              <label for="tgUser">Telegram Username</label>
+              <input type="text" id="tgUser" name="telegramUsername" placeholder="@username" required />
+            </div>
+            <div class="field">
+              <label for="tgMobile">Mobile</label>
+              <input type="tel" id="tgMobile" name="mobile" maxlength="10" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="tgReason">Reason</label>
+            <textarea id="tgReason" name="reason" rows="2" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Submit Request</button>
+        </form>
+      </div>
+    </div>
+
+    <div>
+      <div class="glass pad tg-join">
+        <h2>Official Group</h2>
+        <p>Once approved, join our official Telegram group for updates.</p>
+        <a href="<%= college.telegramLink %>" target="_blank" rel="noopener" class="btn btn-primary btn-block">Open Telegram</a>
+      </div>
+
+      <h2 class="sub-head">My Requests</h2>
+      <div class="request-list">
+        <% if (myRequests.length) { %>
+          <% myRequests.forEach(function(r){ %>
+            <div class="request-row glass">
+              <div>
+                <strong><%= r.telegramUsername %></strong>
+                <small><%= formatDate(r.createdAt) %></small>
+              </div>
+              <span class="status status-<%= r.status.toLowerCase() %>"><%= r.status %></span>
+            </div>
+          <% }) %>
+        <% } else { %>
+          <p class="muted">You have no requests yet.</p>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="/js/telegram.js"></script>

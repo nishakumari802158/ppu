@@ -1,0 +1,45 @@
+<div class="admin-card">
+  <div class="admin-card-head">
+    <h2>Student Profile</h2>
+    <a href="/admin/students" class="btn btn-sm btn-ghost">Back</a>
+  </div>
+
+  <div class="student-detail">
+    <div class="student-detail-photo">
+      <% if (student.photo) { %>
+        <img src="<%= student.photo %>" alt="<%= student.fullName %>" class="avatar-xl" />
+      <% } else { %>
+        <span class="avatar-xl avatar-fallback"><%= student.fullName.charAt(0) %></span>
+      <% } %>
+      <% if (student.isBlocked) { %>
+        <span class="pill pill-danger">Blocked</span>
+      <% } else { %>
+        <span class="pill pill-success">Active</span>
+      <% } %>
+    </div>
+
+    <dl class="detail-list">
+      <div><dt>Full Name</dt><dd><%= student.fullName %></dd></div>
+      <div><dt>Father's Name</dt><dd><%= student.fatherName %></dd></div>
+      <div><dt>Mother's Name</dt><dd><%= student.motherName %></dd></div>
+      <div><dt>Roll Number</dt><dd><%= student.rollNumber %></dd></div>
+      <div><dt>Registration No</dt><dd><%= student.registrationNumber %></dd></div>
+      <div><dt>Course</dt><dd><%= student.course %></dd></div>
+      <div><dt>Semester</dt><dd><%= student.semester %></dd></div>
+      <div><dt>Session</dt><dd><%= student.session %></dd></div>
+      <div><dt>Email</dt><dd><%= student.email %></dd></div>
+      <div><dt>Mobile</dt><dd><%= student.mobile %></dd></div>
+      <div><dt>Date of Birth</dt><dd><%= student.dob %></dd></div>
+      <div><dt>Address</dt><dd><%= student.address %></dd></div>
+    </dl>
+  </div>
+
+  <div class="detail-actions">
+    <form action="/admin/students/<%= student._id %>/block" method="POST" class="inline">
+      <button type="submit" class="btn btn-sm btn-ghost"><%= student.isBlocked ? 'Unblock' : 'Block' %></button>
+    </form>
+    <form action="/admin/students/<%= student._id %>/delete" method="POST" class="inline" onsubmit="return confirm('Delete this student?')">
+      <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+    </form>
+  </div>
+</div>

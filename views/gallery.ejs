@@ -1,0 +1,27 @@
+<section class="section">
+  <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> Gallery</nav>
+  <div class="section-head"><h1>Gallery</h1></div>
+
+  <% if (images.length) { %>
+    <div class="gallery-grid" id="galleryGrid">
+      <% images.forEach(function(img){ %>
+        <button class="gallery-item" data-src="<%= img.image %>" data-title="<%= img.title %>" aria-label="View image">
+          <img src="<%= img.image %>" alt="<%= img.title || 'Gallery image' %>" loading="lazy" />
+        </button>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <div class="empty-state glass"><p>No images in the gallery yet.</p></div>
+  <% } %>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+  <figure>
+    <img src="/placeholder.svg" alt="" id="lightboxImg" />
+    <figcaption id="lightboxCaption"></figcaption>
+  </figure>
+</div>
+
+<script src="/js/gallery.js"></script>

@@ -1,0 +1,6 @@
+<!-- Server-rendered inline alert (used inside admin pages) -->
+<% if (typeof flash !== 'undefined' && flash) { %>
+  <div class="alert alert-<%= flash.type === 'error' ? 'error' : 'success' %>" role="alert">
+    <%= flash.message %>
+  </div>
+<% } %>

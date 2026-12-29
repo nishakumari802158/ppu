@@ -1,0 +1,45 @@
+<aside class="admin-sidebar" id="adminSidebar">
+  <div class="admin-brand">
+    <span class="admin-brand-mark">JD</span>
+    <div class="admin-brand-text">
+      <strong>JD Women's</strong>
+      <small>Admin Panel</small>
+    </div>
+  </div>
+
+  <nav class="admin-nav">
+    <a href="/admin" class="admin-nav-link <%= active === 'dashboard' ? 'active' : '' %>">
+      <span class="nav-ico">▤</span> Dashboard
+    </a>
+    <a href="/admin/students" class="admin-nav-link <%= active === 'students' ? 'active' : '' %>">
+      <span class="nav-ico">◍</span> Students
+    </a>
+    <a href="/admin/notices" class="admin-nav-link <%= active === 'notices' ? 'active' : '' %>">
+      <span class="nav-ico">▦</span> Notices
+    </a>
+    <a href="/admin/syllabus" class="admin-nav-link <%= active === 'syllabus' ? 'active' : '' %>">
+      <span class="nav-ico">▧</span> Syllabus
+    </a>
+    <a href="/admin/telegram" class="admin-nav-link <%= active === 'telegram' ? 'active' : '' %>">
+      <span class="nav-ico">✈</span> Telegram
+    </a>
+    <a href="/admin/events" class="admin-nav-link <%= active === 'events' ? 'active' : '' %>">
+      <span class="nav-ico">★</span> Events
+    </a>
+    <a href="/admin/gallery" class="admin-nav-link <%= active === 'gallery' ? 'active' : '' %>">
+      <span class="nav-ico">▨</span> Gallery
+    </a>
+    <a href="/admin/messages" class="admin-nav-link <%= active === 'messages' ? 'active' : '' %>">
+      <span class="nav-ico">✉</span> Messages
+    </a>
+    <a href="/admin/profile" class="admin-nav-link <%= active === 'profile' ? 'active' : '' %>">
+      <span class="nav-ico">⚙</span> Profile
+    </a>
+  </nav>
+
+  <div class="admin-sidebar-foot">
+    <a href="/" class="admin-nav-link" target="_blank" rel="noopener">↗ View Site</a>
+    <a href="/admin/logout" class="admin-nav-link">Logout</a>
+  </div>
+</aside>
+<div class="admin-overlay" id="adminOverlay"></div>

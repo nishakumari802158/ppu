@@ -1,0 +1,121 @@
+<div class="admin-card">
+  <div class="admin-card-head">
+    <h2>Notices</h2>
+    <button class="btn btn-sm btn-primary" data-modal-open="noticeModal" data-mode="create">Add Notice</button>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr><th>Title</th><th>Category</th><th>Pinned</th><th>Downloads</th><th>Files</th><th>Date</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        <% if (notices && notices.length) { %>
+          <% notices.forEach(function(n){ %>
+            <tr>
+              <td><%= n.title %></td>
+              <td><span class="badge badge-<%= n.category.toLowerCase() %>"><%= n.category %></span></td>
+              <td><%= n.pinned ? 'Yes' : 'No' %></td>
+              <td><%= n.downloads || 0 %></td>
+              <td>
+                <% if (n.pdf) { %><span class="pill">PDF</span><% } %>
+                <% if (n.image) { %><span class="pill">IMG</span><% } %>
+              </td>
+              <td><%= formatDate(n.createdAt) %></td>
+              <td class="actions">
+                <button class="link-btn"
+                  data-modal-open="noticeModal" data-mode="edit"
+                  data-id="<%= n._id %>"
+                  data-title="<%= n.title %>"
+                  data-description="<%= n.description %>"
+                  data-category="<%= n.category %>"
+                  data-pinned="<%= n.pinned %>">Edit</button>
+                <form action="/admin/notices/<%= n._id %>/pin" method="POST" class="inline">
+                  <button type="submit" class="link-btn"><%= n.pinned ? 'Unpin' : 'Pin' %></button>
+                </form>
+                <form action="/admin/notices/<%= n._id %>/delete" method="POST" class="inline" onsubmit="return confirm('Delete this notice?')">
+                  <button type="submit" class="link-btn danger">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        <% } else { %>
+          <tr><td colspan="7" class="muted center">No notices yet.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Notice modal -->
+<div class="modal" id="noticeModal" aria-hidden="true">
+  <div class="modal-backdrop" data-modal-close></div>
+  <div class="modal-panel">
+    <div class="modal-head">
+      <h3 id="noticeModalTitle">Add Notice</h3>
+      <button class="modal-close" data-modal-close aria-label="Close">&times;</button>
+    </div>
+    <form id="noticeForm" method="POST" enctype="multipart/form-data" class="form">
+      <label class="field">
+        <span class="field-label">Title</span>
+        <input type="text" name="title" id="noticeTitle" required maxlength="150" />
+      </label>
+      <label class="field">
+        <span class="field-label">Description</span>
+        <textarea name="description" id="noticeDescription" rows="4" required maxlength="1000"></textarea>
+      </label>
+      <div class="form-grid">
+        <label class="field">
+          <span class="field-label">Category</span>
+          <select name="category" id="noticeCategory">
+            <% categories.forEach(function(c){ %>
+              <option value="<%= c %>"><%= c %></option>
+            <% }) %>
+          </select>
+        </label>
+        <label class="field checkbox-field">
+          <input type="checkbox" name="pinned" id="noticePinned" />
+          <span>Pin this notice</span>
+        </label>
+      </div>
+      <div class="form-grid">
+        <label class="field">
+          <span class="field-label">PDF (optional)</span>
+          <input type="file" name="pdf" accept="application/pdf" />
+        </label>
+        <label class="field">
+          <span class="field-label">Image (optional)</span>
+          <input type="file" name="image" accept="image/*" />
+        </label>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-ghost" data-modal-close>Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Notice</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var modal = document.getElementById('noticeModal');
+    var form = document.getElementById('noticeForm');
+    document.querySelectorAll('[data-modal-open="noticeModal"]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var mode = btn.dataset.mode;
+        if (mode === 'edit') {
+          form.action = '/admin/notices/' + btn.dataset.id + '/edit';
+          document.getElementById('noticeModalTitle').textContent = 'Edit Notice';
+          document.getElementById('noticeTitle').value = btn.dataset.title || '';
+          document.getElementById('noticeDescription').value = btn.dataset.description || '';
+          document.getElementById('noticeCategory').value = btn.dataset.category || 'General';
+          document.getElementById('noticePinned').checked = btn.dataset.pinned === 'true';
+        } else {
+          form.action = '/admin/notices';
+          form.reset();
+          document.getElementById('noticeModalTitle').textContent = 'Add Notice';
+        }
+      });
+    });
+  })();
+</script>

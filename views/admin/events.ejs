@@ -1,0 +1,97 @@
+<div class="admin-card">
+  <div class="admin-card-head">
+    <h2>Events</h2>
+    <button class="btn btn-sm btn-primary" data-modal-open="eventModal" data-mode="create">Add Event</button>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Title</th><th>Date</th><th>Location</th><th>Image</th><th>Actions</th></tr></thead>
+      <tbody>
+        <% if (events && events.length) { %>
+          <% events.forEach(function(e){ %>
+            <tr>
+              <td><%= e.title %></td>
+              <td><%= formatDate(e.date) %></td>
+              <td><%= e.location %></td>
+              <td><% if (e.image) { %><span class="pill">IMG</span><% } else { %>-<% } %></td>
+              <td class="actions">
+                <button class="link-btn"
+                  data-modal-open="eventModal" data-mode="edit"
+                  data-id="<%= e._id %>"
+                  data-title="<%= e.title %>"
+                  data-description="<%= e.description %>"
+                  data-date="<%= e.date ? new Date(e.date).toISOString().slice(0,10) : '' %>"
+                  data-location="<%= e.location %>">Edit</button>
+                <form action="/admin/events/<%= e._id %>/delete" method="POST" class="inline" onsubmit="return confirm('Delete this event?')">
+                  <button type="submit" class="link-btn danger">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        <% } else { %>
+          <tr><td colspan="5" class="muted center">No events yet.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal" id="eventModal" aria-hidden="true">
+  <div class="modal-backdrop" data-modal-close></div>
+  <div class="modal-panel">
+    <div class="modal-head">
+      <h3 id="eventModalTitle">Add Event</h3>
+      <button class="modal-close" data-modal-close aria-label="Close">&times;</button>
+    </div>
+    <form id="eventForm" method="POST" enctype="multipart/form-data" class="form">
+      <label class="field">
+        <span class="field-label">Title</span>
+        <input type="text" name="title" id="eventTitle" required maxlength="150" />
+      </label>
+      <label class="field">
+        <span class="field-label">Description</span>
+        <textarea name="description" id="eventDescription" rows="3" required maxlength="1000"></textarea>
+      </label>
+      <div class="form-grid">
+        <label class="field">
+          <span class="field-label">Date</span>
+          <input type="date" name="date" id="eventDate" required />
+        </label>
+        <label class="field">
+          <span class="field-label">Location</span>
+          <input type="text" name="location" id="eventLocation" required maxlength="120" />
+        </label>
+      </div>
+      <label class="field">
+        <span class="field-label">Image (optional)</span>
+        <input type="file" name="image" accept="image/*" />
+      </label>
+      <div class="form-actions">
+        <button type="button" class="btn btn-ghost" data-modal-close>Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Event</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var form = document.getElementById('eventForm');
+    document.querySelectorAll('[data-modal-open="eventModal"]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (btn.dataset.mode === 'edit') {
+          form.action = '/admin/events/' + btn.dataset.id + '/edit';
+          document.getElementById('eventModalTitle').textContent = 'Edit Event';
+          document.getElementById('eventTitle').value = btn.dataset.title || '';
+          document.getElementById('eventDescription').value = btn.dataset.description || '';
+          document.getElementById('eventDate').value = btn.dataset.date || '';
+          document.getElementById('eventLocation').value = btn.dataset.location || '';
+        } else {
+          form.action = '/admin/events';
+          form.reset();
+          document.getElementById('eventModalTitle').textContent = 'Add Event';
+        }
+      });
+    });
+  })();
+</script>

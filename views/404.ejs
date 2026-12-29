@@ -1,0 +1,10 @@
+<section class="section center-col">
+  <div class="not-found glass pad">
+    <h1>404</h1>
+    <h2><%= typeof errorMessage !== 'undefined' && errorMessage ? 'Something went wrong' : 'Page Not Found' %></h2>
+    <p class="muted">
+      <%= typeof errorMessage !== 'undefined' && errorMessage ? errorMessage : "The page you're looking for doesn't exist." %>
+    </p>
+    <a href="/" class="btn btn-primary">Back to Home</a>
+  </div>
+</section>

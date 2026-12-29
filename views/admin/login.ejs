@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include('../partials/head') %>
+  <body class="admin-login-body">
+    <main class="admin-login-wrap">
+      <div class="admin-login-card glass">
+        <div class="admin-login-brand">
+          <span class="admin-brand-mark lg">JD</span>
+          <h1>Admin Panel</h1>
+          <p class="muted">JD Women's College Portal</p>
+        </div>
+
+        <% if (typeof flash !== 'undefined' && flash) { %>
+          <div class="inline-alert alert-<%= flash.type === 'error' ? 'error' : 'success' %>"><%= flash.message %></div>
+        <% } %>
+
+        <form action="/admin/login" method="POST" class="form">
+          <label class="field">
+            <span class="field-label">Email</span>
+            <input type="email" name="email" required autocomplete="username" placeholder="admin@jdwc.edu" />
+          </label>
+          <label class="field">
+            <span class="field-label">Password</span>
+            <input type="password" name="password" required autocomplete="current-password" placeholder="••••••••" />
+          </label>
+          <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+        </form>
+
+        <a href="/" class="admin-login-back">← Back to website</a>
+      </div>
+    </main>
+  </body>
+</html>

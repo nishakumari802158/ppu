@@ -1,0 +1,54 @@
+<div class="admin-grid-2">
+  <div class="admin-card">
+    <div class="admin-card-head"><h2>Upload Syllabus</h2></div>
+    <form action="/admin/syllabus" method="POST" enctype="multipart/form-data" class="form">
+      <label class="field">
+        <span class="field-label">Title</span>
+        <input type="text" name="title" required maxlength="150" placeholder="e.g. B.A. English Core" />
+      </label>
+      <label class="field">
+        <span class="field-label">Course</span>
+        <input type="text" name="course" required maxlength="60" placeholder="e.g. B.A. English" />
+      </label>
+      <label class="field">
+        <span class="field-label">Semester</span>
+        <input type="text" name="semester" required maxlength="20" placeholder="e.g. Semester 1" />
+      </label>
+      <label class="field">
+        <span class="field-label">PDF File</span>
+        <input type="file" name="file" accept="application/pdf" required />
+      </label>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Upload</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="admin-card">
+    <div class="admin-card-head"><h2>All Syllabus</h2></div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Title</th><th>Course</th><th>Sem</th><th>Downloads</th><th></th></tr></thead>
+        <tbody>
+          <% if (syllabus && syllabus.length) { %>
+            <% syllabus.forEach(function(s){ %>
+              <tr>
+                <td><%= s.title %></td>
+                <td><%= s.course %></td>
+                <td><%= s.semester %></td>
+                <td><%= s.downloads || 0 %></td>
+                <td>
+                  <form action="/admin/syllabus/<%= s._id %>/delete" method="POST" class="inline" onsubmit="return confirm('Delete?')">
+                    <button type="submit" class="link-btn danger">Delete</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          <% } else { %>
+            <tr><td colspan="5" class="muted center">No syllabus uploaded.</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

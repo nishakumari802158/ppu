@@ -1,0 +1,29 @@
+<section class="section">
+  <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> Syllabus</nav>
+  <div class="section-head"><h1>Syllabus</h1></div>
+
+  <div class="table-wrap glass">
+    <table class="data-table">
+      <thead>
+        <tr><th>Title</th><th>Course</th><th>Semester</th><th>Downloads</th><th></th></tr>
+      </thead>
+      <tbody>
+        <% if (syllabus.length) { %>
+          <% syllabus.forEach(function(s){ %>
+            <tr>
+              <td data-label="Title"><%= s.title %></td>
+              <td data-label="Course"><%= s.course %></td>
+              <td data-label="Semester"><%= s.semester %></td>
+              <td data-label="Downloads"><%= s.downloads %></td>
+              <td data-label="">
+                <a href="/syllabus/<%= s._id %>/download" class="btn btn-sm btn-primary">Download</a>
+              </td>
+            </tr>
+          <% }) %>
+        <% } else { %>
+          <tr><td colspan="5" class="muted center">No syllabus uploaded yet.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</section>

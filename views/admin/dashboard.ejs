@@ -1,0 +1,60 @@
+<div class="stat-grid">
+  <div class="stat-card">
+    <span class="stat-ico">◍</span>
+    <div><div class="stat-num"><%= stats.totalStudents || 0 %></div><div class="stat-label">Students</div></div>
+  </div>
+  <div class="stat-card">
+    <span class="stat-ico">▦</span>
+    <div><div class="stat-num"><%= stats.totalNotices || 0 %></div><div class="stat-label">Notices</div></div>
+  </div>
+  <div class="stat-card">
+    <span class="stat-ico">▼</span>
+    <div><div class="stat-num"><%= stats.totalDownloads || 0 %></div><div class="stat-label">Downloads</div></div>
+  </div>
+  <div class="stat-card">
+    <span class="stat-ico">✈</span>
+    <div><div class="stat-num"><%= stats.telegramRequests || 0 %></div><div class="stat-label">Pending Telegram</div></div>
+  </div>
+  <div class="stat-card">
+    <span class="stat-ico">★</span>
+    <div><div class="stat-num"><%= stats.totalEvents || 0 %></div><div class="stat-label">Events</div></div>
+  </div>
+  <div class="stat-card">
+    <span class="stat-ico">▨</span>
+    <div><div class="stat-num"><%= stats.totalGallery || 0 %></div><div class="stat-label">Gallery Images</div></div>
+  </div>
+  <div class="stat-card">
+    <span class="stat-ico">✉</span>
+    <div><div class="stat-num"><%= stats.totalMessages || 0 %></div><div class="stat-label">Messages</div></div>
+  </div>
+</div>
+
+<div class="admin-card">
+  <div class="admin-card-head">
+    <h2>Recent Registrations</h2>
+    <a href="/admin/students" class="btn btn-sm btn-ghost">View all</a>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr><th>Name</th><th>Roll No</th><th>Course</th><th>Sem</th><th>Joined</th><th></th></tr>
+      </thead>
+      <tbody>
+        <% if (recentStudents && recentStudents.length) { %>
+          <% recentStudents.forEach(function(s){ %>
+            <tr>
+              <td><%= s.fullName %></td>
+              <td><%= s.rollNumber %></td>
+              <td><%= s.course %></td>
+              <td><%= s.semester %></td>
+              <td><%= formatDate(s.createdAt) %></td>
+              <td><a href="/admin/students/<%= s._id %>" class="link-btn">View</a></td>
+            </tr>
+          <% }) %>
+        <% } else { %>
+          <tr><td colspan="6" class="muted center">No students yet.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>

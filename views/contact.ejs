@@ -1,0 +1,38 @@
+<section class="section">
+  <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> Contact</nav>
+  <div class="section-head"><h1>Contact Us</h1></div>
+
+  <div class="two-col">
+    <div class="glass pad">
+      <form id="contactForm" novalidate>
+        <div class="field">
+          <label for="cName">Name</label>
+          <input type="text" id="cName" name="name" value="<%= currentStudent.fullName %>" required />
+        </div>
+        <div class="field">
+          <label for="cEmail">Email</label>
+          <input type="email" id="cEmail" name="email" value="<%= currentStudent.email %>" required />
+        </div>
+        <div class="field">
+          <label for="cSubject">Subject</label>
+          <input type="text" id="cSubject" name="subject" required />
+        </div>
+        <div class="field">
+          <label for="cMessage">Message</label>
+          <textarea id="cMessage" name="message" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+      </form>
+    </div>
+
+    <div class="glass pad contact-info">
+      <h2>Reach Us</h2>
+      <p><strong>Address</strong><br />Bailey Road, Patna, Bihar 800001</p>
+      <p><strong>Phone</strong><br />+91 612 000 0000</p>
+      <p><strong>Email</strong><br />info@jdwomenscollege.edu</p>
+      <p><strong>Office Hours</strong><br />Mon–Sat, 9:00 AM – 5:00 PM</p>
+    </div>
+  </div>
+</section>
+
+<script src="/js/contact.js"></script>

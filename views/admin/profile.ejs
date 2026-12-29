@@ -1,0 +1,10 @@
+<div class="admin-card">
+  <div class="admin-card-head"><h2>Admin Profile</h2></div>
+  <dl class="detail-list">
+    <div><dt>Name</dt><dd><%= admin ? admin.name : '—' %></dd></div>
+    <div><dt>Email</dt><dd><%= admin ? admin.email : '—' %></dd></div>
+    <div><dt>Role</dt><dd>Administrator</dd></div>
+  </dl>
+  <p class="muted">To change admin credentials, update the <code>ADMIN_EMAIL</code> and <code>ADMIN_PASSWORD</code> environment variables and restart the server.</p>
+  <a href="/admin/logout" class="btn btn-sm btn-danger">Logout</a>
+</div>

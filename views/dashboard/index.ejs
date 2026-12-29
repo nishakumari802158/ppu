@@ -1,0 +1,110 @@
+<section class="section">
+  <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> Dashboard</nav>
+
+  <div class="dash-head">
+    <h1>Welcome, <%= student.fullName.split(' ')[0] %></h1>
+    <div class="notification-bell" id="notifBell">
+      <button class="bell-btn" id="bellBtn" aria-label="Notifications">
+        🔔
+        <% const unread = (notifications || []).filter(function(n){ return !n.read; }).length; %>
+        <% if (unread > 0) { %><span class="bell-count"><%= unread %></span><% } %>
+      </button>
+      <div class="bell-dropdown" id="bellDropdown">
+        <div class="bell-head"><strong>Notifications</strong>
+          <button class="link-btn" id="markReadBtn">Mark all read</button>
+        </div>
+        <% if (notifications && notifications.length) { %>
+          <% notifications.forEach(function(n){ %>
+            <div class="bell-item <%= n.read ? '' : 'unread' %>">
+              <p><%= n.message %></p>
+              <small><%= timeAgo(n.date) %></small>
+            </div>
+          <% }) %>
+        <% } else { %>
+          <div class="bell-item"><p class="muted">No notifications.</p></div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile card -->
+  <div class="profile-card glass">
+    <div class="profile-card-left">
+      <% if (student.photo) { %>
+        <img src="<%= student.photo %>" alt="Your photo" class="avatar-lg" />
+      <% } else { %>
+        <span class="avatar-lg avatar-fallback"><%= student.fullName.charAt(0) %></span>
+      <% } %>
+    </div>
+    <div class="profile-card-body">
+      <h2><%= student.fullName %></h2>
+      <div class="profile-meta">
+        <span><strong>Roll:</strong> <%= student.rollNumber %></span>
+        <span><strong>Reg:</strong> <%= student.registrationNumber %></span>
+        <span><strong>Course:</strong> <%= student.course %></span>
+        <span><strong>Semester:</strong> <%= student.semester %></span>
+        <span><strong>Session:</strong> <%= student.session %></span>
+        <span><strong>Email:</strong> <%= student.email %></span>
+        <span><strong>Mobile:</strong> <%= student.mobile %></span>
+      </div>
+      <a href="/dashboard/profile" class="btn btn-sm btn-primary">Update Profile</a>
+    </div>
+  </div>
+
+  <div class="dash-grid">
+    <!-- Latest notices -->
+    <div class="glass pad">
+      <div class="section-head"><h2>Latest Notices</h2><a href="/notices" class="link-btn">All</a></div>
+      <% if (latestNotices.length) { %>
+        <ul class="mini-list">
+          <% latestNotices.forEach(function(n){ %>
+            <li>
+              <span class="badge badge-<%= n.category.toLowerCase() %>"><%= n.category %></span>
+              <span class="mini-title"><%= n.title %></span>
+              <small><%= timeAgo(n.createdAt) %></small>
+            </li>
+          <% }) %>
+        </ul>
+      <% } else { %><p class="muted">No notices.</p><% } %>
+    </div>
+
+    <!-- Downloads (syllabus for course) -->
+    <div class="glass pad">
+      <div class="section-head"><h2>Downloads</h2><a href="/syllabus" class="link-btn">All</a></div>
+      <% if (syllabusDocs.length) { %>
+        <ul class="mini-list">
+          <% syllabusDocs.forEach(function(s){ %>
+            <li>
+              <span class="mini-title"><%= s.title %> — <%= s.semester %></span>
+              <a href="/syllabus/<%= s._id %>/download" class="btn btn-sm btn-ghost">Get</a>
+            </li>
+          <% }) %>
+        </ul>
+      <% } else { %><p class="muted">No syllabus for your course yet.</p><% } %>
+    </div>
+
+    <!-- Telegram quick request -->
+    <div class="glass pad">
+      <div class="section-head"><h2>Telegram</h2></div>
+      <p class="muted">Request access to the official student group.</p>
+      <a href="/telegram" class="btn btn-primary btn-block">Request to Join</a>
+    </div>
+
+    <!-- Download history -->
+    <div class="glass pad">
+      <div class="section-head"><h2>Download History</h2></div>
+      <% if (history.length) { %>
+        <ul class="mini-list">
+          <% history.forEach(function(h){ %>
+            <li>
+              <span class="mini-title"><%= h.title %></span>
+              <small><%= h.type %> · <%= formatDate(h.date) %></small>
+            </li>
+          <% }) %>
+        </ul>
+      <% } else { %><p class="muted">No downloads yet.</p><% } %>
+    </div>
+  </div>
+</section>
+
+<script src="/js/dashboard.js"></script>

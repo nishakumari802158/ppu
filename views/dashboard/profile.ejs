@@ -1,0 +1,96 @@
+<section class="section">
+  <nav class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/dashboard">Dashboard</a> <span>/</span> Update Profile</nav>
+
+  <div class="page-head">
+    <h1>Update Profile</h1>
+    <a href="/dashboard" class="btn btn-sm btn-ghost">Back</a>
+  </div>
+
+  <div class="glass pad form-card">
+    <div id="profileAlert" class="inline-alert" role="status" aria-live="polite"></div>
+
+    <form id="profileForm" action="/dashboard/profile" method="POST" enctype="multipart/form-data" class="form">
+      <div class="avatar-edit">
+        <% if (student.photo) { %>
+          <img src="<%= student.photo %>" alt="Current photo" class="avatar-lg" id="avatarPreview" />
+        <% } else { %>
+          <span class="avatar-lg avatar-fallback" id="avatarFallback"><%= student.fullName.charAt(0) %></span>
+          <img src="" alt="Preview" class="avatar-lg hidden" id="avatarPreview" />
+        <% } %>
+        <div class="avatar-edit-controls">
+          <label class="field">
+            <span class="field-label">Profile Photo</span>
+            <input type="file" name="photo" accept="image/png,image/jpeg,image/webp" id="photoInput" />
+          </label>
+          <p class="field-hint">JPG, PNG or WEBP. Max 2MB.</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <label class="field">
+          <span class="field-label">Full Name</span>
+          <input type="text" name="fullName" value="<%= student.fullName %>" required minlength="2" maxlength="80" />
+        </label>
+
+        <label class="field">
+          <span class="field-label">Father's Name</span>
+          <input type="text" name="fatherName" value="<%= student.fatherName %>" required maxlength="80" />
+        </label>
+
+        <label class="field">
+          <span class="field-label">Mother's Name</span>
+          <input type="text" name="motherName" value="<%= student.motherName %>" required maxlength="80" />
+        </label>
+
+        <label class="field">
+          <span class="field-label">Roll Number</span>
+          <input type="text" value="<%= student.rollNumber %>" disabled />
+          <span class="field-hint">Roll number cannot be changed.</span>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Registration Number</span>
+          <input type="text" value="<%= student.registrationNumber %>" disabled />
+          <span class="field-hint">Set by the college.</span>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Email</span>
+          <input type="email" value="<%= student.email %>" disabled />
+          <span class="field-hint">Email cannot be changed.</span>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Course</span>
+          <input type="text" name="course" value="<%= student.course %>" required maxlength="60" />
+        </label>
+
+        <label class="field">
+          <span class="field-label">Semester</span>
+          <input type="text" name="semester" value="<%= student.semester %>" required maxlength="20" />
+        </label>
+
+        <label class="field">
+          <span class="field-label">Session</span>
+          <input type="text" name="session" value="<%= student.session %>" required maxlength="20" />
+        </label>
+
+        <label class="field">
+          <span class="field-label">Mobile</span>
+          <input type="tel" name="mobile" value="<%= student.mobile %>" required maxlength="15" pattern="[0-9+ -]{7,15}" />
+        </label>
+
+        <label class="field field-full">
+          <span class="field-label">Address</span>
+          <textarea name="address" rows="3" required maxlength="300"><%= student.address %></textarea>
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" id="profileSubmit">Save Changes</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script src="/js/profile.js"></script>
